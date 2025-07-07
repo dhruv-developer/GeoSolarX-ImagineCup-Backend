@@ -84,3 +84,4 @@ __pydantic__/cache/
 # OS-specific
 .DS_Store
 Thumbs.db
+.env

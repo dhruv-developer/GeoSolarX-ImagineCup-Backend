@@ -63,3 +63,4 @@ urllib3==2.5.0
 uvicorn==0.35.0
 whitebox==2.3.6
 xyzservices==2025.4.0
+python-dotenv
