@@ -85,3 +85,4 @@ __pydantic__/cache/
 .DS_Store
 Thumbs.db
 .env
+data/output/
