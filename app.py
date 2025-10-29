@@ -284,8 +284,10 @@ from orchestrator import prepare_task, process_task, get_cot, summarize_task
 
 SMTP_HOST = os.getenv("SMTP_HOST", "smtp.gmail.com")
 SMTP_PORT = int(os.getenv("SMTP_PORT", 587))          # 587 for TLS
-SMTP_USER = os.getenv("SMTP_USER", "llmgisx@gmail.com")
-SMTP_PASS = os.getenv("SMTP_PASS", "qcrk imif vfxm rjtg")
+# SMTP_USER = os.getenv("SMTP_USER", "llmgisx@gmail.com")
+SMTP_USER = os.getenv("SMTP_USER", "dhruvdawar11022006@gmail.com")
+# SMTP_PASS = os.getenv("SMTP_PASS", "qcrk imif vfxm rjtg")
+SMTP_PASS = os.getenv("SMTP_PASS", "pvfv hvgj rqzw ogqn")
 SMTP_FROM = os.getenv("SMTP_FROM", "llmgisx@gmail.com")
 BASE_URL = os.getenv("BASE_URL", "http://localhost:8000")
 # ───────────────────────────────────────────────────────────────────────────────

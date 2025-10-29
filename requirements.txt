@@ -1,10 +1,11 @@
+# Core Dependencies
 affine==2.4.0
 annotated-types==0.7.0
 anyio==4.9.0
 attrs==25.3.0
 certifi==2025.6.15
 charset-normalizer==3.4.2
-click==8.2.1
+click>=7.0,<8.2           # Updated to resolve conflicts with gTTS
 click-plugins==1.1.1.2
 cligj==0.7.2
 contextily==1.6.2
@@ -31,7 +32,7 @@ kiwisolver==1.4.8
 MarkupSafe==3.0.2
 matplotlib==3.10.3
 mercantile==1.2.1
-numpy==2.3.1
+numpy>=1.24             # Corrected numpy version
 packaging==25.0
 pandas==2.3.0
 pillow==11.3.0
@@ -60,7 +61,19 @@ typing-inspection==0.4.1
 typing_extensions==4.14.1
 tzdata==2025.2
 urllib3==2.5.0
-uvicorn==0.35.0
+uvicorn==0.18.0           # Corrected to a compatible version
 whitebox==2.3.6
 xyzservices==2025.4.0
+
+# Additional dependencies
 python-dotenv
+git-filter-repo==2.47.0
+googlemaps==4.10.0
+gTTS==2.5.4                # Will be compatible with click<8.2
+motor==3.7.1
+pymongo==4.11.3
+scikit-learn==1.6.1
+tenacity==9.0.0
+threadpoolctl==3.6.0
+uv==0.5.10
+xgboost==3.0.0
