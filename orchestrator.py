@@ -1017,8 +1017,8 @@ import rasterio
 from rasterio.transform import from_bounds
 from shapely.geometry import box as shapely_box, Point
 
-from groq import Groq
-from config import GROQ_API_KEY, DATA_DIR
+from config import DATA_DIR
+from llm_client import chat_completion
 from tools import (
     slope_analysis,
     mask_forest,
@@ -1031,7 +1031,6 @@ import stats_tools
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger(__name__)
-client = Groq(api_key=GROQ_API_KEY)
 
 # Persist the user's BBOX for downstream steps
 CURRENT_BBOX = None
@@ -1083,11 +1082,8 @@ def prepare_task(query: str, bbox: list) -> str:
         f"Chain-of-Thought for:\n  Query: {query}\n  BBOX: {bbox}\n"
         "Return a JSON array of steps: [{\"tool\":...,\"params\":{...}}, ...]."
     )
-    resp = client.chat.completions.create(
-        model="llama-3.3-70b-versatile",
-        messages=[{"role":"user","content":prompt}]
-    )
-    raw = resp.choices[0].message.content or ""
+    # Use centralized LLM client (Azure OpenAI or Groq fallback)
+    raw = chat_completion(prompt)
     clean = sanitize_raw_json(raw)
     try:
         steps = json.loads(clean)
